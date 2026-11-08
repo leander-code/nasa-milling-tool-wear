@@ -1,0 +1,11 @@
+# Datensatz (72 MB, von der NASA herunterladen, siehe README)
+mill.mat
+Readme.pdf
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# HTML-Export des Notebooks
+*.html
