@@ -9,3 +9,6 @@ __pycache__/
 
 # HTML-Export des Notebooks
 *.html
+
+# Persönlicher Kontext für Claude Code
+CLAUDE.md
