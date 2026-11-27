@@ -2,11 +2,38 @@
 
 Übungsprojekt zur Zustandserkennung und Restlebensdauer-Prognose von Fräswerkzeugen auf Basis von Spindelstrom-, Schwingungs- und Körperschallsignalen.
 
-Das Notebook `werkzeugverschleiss_uebung.ipynb` geht den kompletten Weg durch: Daten laden, Datenqualität prüfen, Merkmale berechnen, Verschleiß schätzen, Unsicherheit abschätzen und Restlebensdauer vorhersagen. Bewertet wird mit einer Aufteilung nach Werkzeug (`GroupKFold`), damit die Ergebnisse für ungesehene Werkzeuge gelten.
+## Inhalt
+
+Das Notebook `werkzeugverschleiss_uebung.ipynb` geht den kompletten Weg durch:
+
+1. **Daten laden** und Aufbau des Datensatzes verstehen
+2. **Datenqualität prüfen:** defekte Läufe und ausgefallene Sensorkanäle finden und mit begründeten Grenzen aussortieren
+3. **Signale ansehen:** prüfen, ob das Auswertefenster im stationären Schnitt liegt; der Spindelstrom `smcDC` ist in vielen Läufen am Messbereichsende abgeschnitten
+4. **Verschleißverlauf:** fehlende VB-Messungen interpolieren, Vergleich der Zwillings-Versuche
+5. **Merkmale berechnen** und ihren Zusammenhang mit dem Verschleiß einordnen
+6. **Verschleiß schätzen (Regression)** mit Random Forest, inklusive Ablation und Permutationswichtigkeit
+7. **Ampel „Werkzeug wechseln?“ (Klassifikation)**
+8. **Unsicherheit und Prüfplanung:** wann das Modell selbst entscheidet und wann nachgemessen werden muss
+9. **Restlebensdauer** vorhersagen
+10. Übungsideen und Gesprächspunkte
+
+Bewertet wird mit einer Aufteilung nach Werkzeug (`GroupKFold`), damit die Ergebnisse für ungesehene Werkzeuge gelten. Zusätzlich gibt es einen strengeren Test, bei dem jeweils eine ganze Versuchseinstellung unbekannt ist.
+
+## Zentrales Ergebnis
+
+Alle Modelle werden gegen zwei Baselines ohne Sensoren verglichen: den Mittelwert raten, und ein Modell, das nur die Schnittzeit und die Schnittbedingungen kennt. Die Sensor-Modelle schlagen die erste Baseline deutlich, **die zweite aber in keinem Kapitel**:
+
+| Aufgabe | Sensoren + Bedingungen | nur Schnittzeit + Bedingungen |
+|---|---|---|
+| Verschleiß VB (MAE) | 0,141 mm | 0,089 mm |
+| Ampel (Balanced Accuracy) | 0,82 | 0,87 |
+| Restlebensdauer (MAE) | 9,5 min | 4,9 min |
+
+Mit einfachen Kennwerten (Mittelwert, Streuung, Maximum, Kurtosis) liefern die Sensoren in diesem Datensatz also keinen Vorteil gegenüber der bekannten Einsatzzeit. Mögliche Gründe und Ansätze zur Verbesserung sind im Notebook beschrieben (Kapitel 6 und 10).
 
 ## Entstehung
 
-Das Ausgangsnotebook wurde mit Claude (Anthropic) erstellt. Die Erweiterungen in den folgenden Commits sind eigene Arbeit.
+Das Ausgangsnotebook wurde mit Claude (Anthropic) erstellt. Danach habe ich es Kapitel für Kapitel zusammen mit Claude Code geprüft und überarbeitet. Dabei habe ich die Fragen gestellt, die Befunde nachvollzogen und über die Änderungen entschieden.
 
 ## Daten
 
@@ -26,4 +53,4 @@ Die Versuche sind beschrieben in: K. Goebel (1996). *Management of Uncertainty i
 conda create -n werkzeug -c conda-forge python=3.12 numpy scipy pandas matplotlib scikit-learn ipykernel
 ```
 
-Danach das Notebook in VS Code oder JupyterLab öffnen und den Kernel `werkzeug` wählen.
+Danach das Notebook in VS Code oder JupyterLab öffnen, den Kernel `werkzeug` wählen und alle Zellen von oben nach unten ausführen. Einige Zellen in Kapitel 6 trainieren mehrere Modelle und brauchen etwas länger.
