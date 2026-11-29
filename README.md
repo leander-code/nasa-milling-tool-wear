@@ -33,7 +33,7 @@ Mit einfachen Kennwerten (Mittelwert, Streuung, Maximum, Kurtosis) liefern die S
 
 ## Entstehung
 
-Das Ausgangsnotebook wurde mit Claude (Anthropic) erstellt. Danach habe ich es Kapitel für Kapitel zusammen mit Claude Code geprüft und überarbeitet. Dabei habe ich die Fragen gestellt, die Befunde nachvollzogen und über die Änderungen entschieden.
+Das Ausgangsnotebook wurde mit Claude (Anthropic) erstellt. Anschließend habe ich es mit Claude Code systematisch geprüft und überarbeitet. Meine Rückfragen haben dabei unter anderem defekte Messkanäle, ein abgeschnittenes Stromsignal und eine fehlende ehrliche Baseline aufgedeckt. Ich habe die Analysen nachvollzogen und über alle Änderungen entschieden.
 
 ## Daten
 
