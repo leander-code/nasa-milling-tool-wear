@@ -26,7 +26,7 @@ Alle Modelle werden gegen zwei Baselines ohne Sensoren verglichen: den Mittelwer
 |---|---|---|
 | Verschleiß VB (MAE) | 0,139 mm | 0,089 mm |
 | Ampel (Balanced Accuracy) | 0,83 | 0,87 |
-| Restlebensdauer (MAE) | 9,1 min | 4,9 min |
+| Restlebensdauer (MAE) | 8,2 min | 4,7 min |
 
 Mit einfachen Kennwerten (Mittelwert, Streuung, Maximum, Kurtosis) liefern die Sensoren in diesem Datensatz also keinen Vorteil gegenüber der bekannten Einsatzzeit. Mögliche Gründe und Ansätze zur Verbesserung sind im Notebook beschrieben (Kapitel 6).
 
