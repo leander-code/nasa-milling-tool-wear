@@ -15,6 +15,7 @@ Das Notebook `werkzeugverschleiss_uebung.ipynb` geht den kompletten Weg durch:
 7. **Ampel „Werkzeug wechseln?“ (Klassifikation)**
 8. **Unsicherheit und Prüfplanung:** wann das Modell selbst entscheidet und wann nachgemessen werden muss
 9. **Restlebensdauer** vorhersagen
+10. **Fazit** mit den wichtigsten Ergebnissen und möglichen nächsten Schritten
 
 Bewertet wird mit einer Aufteilung nach Werkzeug (`GroupKFold`), damit die Ergebnisse für ungesehene Werkzeuge gelten. Zusätzlich gibt es einen strengeren Test, bei dem jeweils eine ganze Versuchseinstellung unbekannt ist.
 
